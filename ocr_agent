@@ -1,0 +1,19 @@
+import ollama 
+
+image_path = 'boleta.jpg'  # Replace with your image path
+
+# Use Ollama to analyze the image with Llama 3.2-Vision
+response = ollama.chat(
+    model="llama3.2-vision:11b",
+    messages=[{
+      "role": "user",
+      "content": "get all the data from the receipt in spanish, prices are in chilean pesos ($1.000 is one thousand pesos)",
+      "think": "True",
+      "images": [image_path]
+    }],
+)
+#response['message']['content']
+# Extract the model's response about the image
+cleaned_text = response['message']['content'].strip()
+print(f"Model Response: {cleaned_text}")
+
